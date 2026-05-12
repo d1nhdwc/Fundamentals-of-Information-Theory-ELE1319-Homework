@@ -1,0 +1,43 @@
+Van ban goc: aabbccdd
+--- BANG MA SHANNON ---
+Ky tu: 'a' | Xac suat: 0.25 | F(x): 0 | Do dai: 2 | Ma: 00
+Ky tu: 'b' | Xac suat: 0.25 | F(x): 0.25 | Do dai: 2 | Ma: 01
+Ky tu: 'c' | Xac suat: 0.25 | F(x): 0.5 | Do dai: 2 | Ma: 10
+Ky tu: 'd' | Xac suat: 0.25 | F(x): 0.75 | Do dai: 2 | Ma: 11
+-----------------------
+
+--- QUA TRINH MA HOA ---
+Ky tu     Ma             Chuoi tich luy      
+a         00             00
+a         00             0000
+b         01             000001
+b         01             00000101
+c         10             0000010110
+c         10             000001011010
+d         11             00000101101011
+d         11             0000010110101111
+
+Chuoi ma hoa:
+0000010110101111
+
+--- QUA TRINH GIAI MA ---
+Bit       Chuoi tam      Trang thai     Da giai ma          
+0         0              _                                  
+0         00             Tim thay 'a'   a                   
+0         0              _              a                   
+0         00             Tim thay 'a'   aa                  
+0         0              _              aa                  
+1         01             Tim thay 'b'   aab                 
+0         0              _              aab                 
+1         01             Tim thay 'b'   aabb                
+1         1              _              aabb                
+0         10             Tim thay 'c'   aabbc               
+1         1              _              aabbc               
+0         10             Tim thay 'c'   aabbcc              
+1         1              _              aabbcc              
+1         11             Tim thay 'd'   aabbccd             
+1         1              _              aabbccd             
+1         11             Tim thay 'd'   aabbccdd            
+
+Chuoi giai ma:
+aabbccdd

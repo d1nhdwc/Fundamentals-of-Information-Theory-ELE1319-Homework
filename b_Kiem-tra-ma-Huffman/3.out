@@ -1,0 +1,14 @@
+=== BO MA CAN KIEM TRA ===
+  Tu ma 1: 0 (do dai = 1)
+  Tu ma 2: 10 (do dai = 2)
+  Tu ma 3: 110 (do dai = 3)
+  Tu ma 4: 111 (do dai = 3)
+
+Tong Kraft = 1
+
+--- Kiem tra cac dieu kien ---
+[OK] Thoa man tinh chat prefix-free
+[OK] Tong Kraft = 1 (cay ma day du)
+[OK] Cay ma la full binary tree
+
+=> Bo ma nay CO THE la ket qua cua ma hoa Huffman.

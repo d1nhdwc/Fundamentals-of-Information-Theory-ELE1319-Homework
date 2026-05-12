@@ -1,0 +1,13 @@
+=== MA HUFFMAN ===
+A : 10
+B : 00
+C : 110
+D : 010
+E : 1110
+F : 0111
+G : 11111
+H : 11110
+I : 01101
+J : 01100
+Entropy H(X) = 2.97136
+Do dai trung binh L = 3

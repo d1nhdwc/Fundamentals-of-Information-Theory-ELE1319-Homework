@@ -1,0 +1,18 @@
+Van ban goc: a
+--- BANG MA SHANNON ---
+Ky tu: 'a' | Xac suat: 1 | F(x): 0 | Do dai: 1 | Ma: 0
+-----------------------
+
+--- QUA TRINH MA HOA ---
+Ky tu     Ma             Chuoi tich luy      
+a         0              0
+
+Chuoi ma hoa:
+0
+
+--- QUA TRINH GIAI MA ---
+Bit       Chuoi tam      Trang thai     Da giai ma          
+0         0              Tim thay 'a'   a                   
+
+Chuoi giai ma:
+a

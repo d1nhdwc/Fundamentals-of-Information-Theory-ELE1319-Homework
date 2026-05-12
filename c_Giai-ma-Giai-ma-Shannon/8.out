@@ -1,0 +1,73 @@
+Van ban goc: Aa0!Aa0!zzzz??
+--- BANG MA SHANNON ---
+Ky tu: 'z' | Xac suat: 0.285714 | F(x): 0 | Do dai: 2 | Ma: 00
+Ky tu: '!' | Xac suat: 0.142857 | F(x): 0.285714 | Do dai: 3 | Ma: 010
+Ky tu: '0' | Xac suat: 0.142857 | F(x): 0.428571 | Do dai: 3 | Ma: 011
+Ky tu: '?' | Xac suat: 0.142857 | F(x): 0.571429 | Do dai: 3 | Ma: 100
+Ky tu: 'A' | Xac suat: 0.142857 | F(x): 0.714286 | Do dai: 3 | Ma: 101
+Ky tu: 'a' | Xac suat: 0.142857 | F(x): 0.857143 | Do dai: 3 | Ma: 110
+-----------------------
+
+--- QUA TRINH MA HOA ---
+Ky tu     Ma             Chuoi tich luy      
+A         101            101
+a         110            101110
+0         011            101110011
+!         010            101110011010
+A         101            101110011010101
+a         110            101110011010101110
+0         011            101110011010101110011
+!         010            101110011010101110011010
+z         00             10111001101010111001101000
+z         00             1011100110101011100110100000
+z         00             101110011010101110011010000000
+z         00             10111001101010111001101000000000
+?         100            10111001101010111001101000000000100
+?         100            10111001101010111001101000000000100100
+
+Chuoi ma hoa:
+10111001101010111001101000000000100100
+
+--- QUA TRINH GIAI MA ---
+Bit       Chuoi tam      Trang thai     Da giai ma          
+1         1              _                                  
+0         10             _                                  
+1         101            Tim thay 'A'   A                   
+1         1              _              A                   
+1         11             _              A                   
+0         110            Tim thay 'a'   Aa                  
+0         0              _              Aa                  
+1         01             _              Aa                  
+1         011            Tim thay '0'   Aa0                 
+0         0              _              Aa0                 
+1         01             _              Aa0                 
+0         010            Tim thay '!'   Aa0!                
+1         1              _              Aa0!                
+0         10             _              Aa0!                
+1         101            Tim thay 'A'   Aa0!A               
+1         1              _              Aa0!A               
+1         11             _              Aa0!A               
+0         110            Tim thay 'a'   Aa0!Aa              
+0         0              _              Aa0!Aa              
+1         01             _              Aa0!Aa              
+1         011            Tim thay '0'   Aa0!Aa0             
+0         0              _              Aa0!Aa0             
+1         01             _              Aa0!Aa0             
+0         010            Tim thay '!'   Aa0!Aa0!            
+0         0              _              Aa0!Aa0!            
+0         00             Tim thay 'z'   Aa0!Aa0!z           
+0         0              _              Aa0!Aa0!z           
+0         00             Tim thay 'z'   Aa0!Aa0!zz          
+0         0              _              Aa0!Aa0!zz          
+0         00             Tim thay 'z'   Aa0!Aa0!zzz         
+0         0              _              Aa0!Aa0!zzz         
+0         00             Tim thay 'z'   Aa0!Aa0!zzzz        
+1         1              _              Aa0!Aa0!zzzz        
+0         10             _              Aa0!Aa0!zzzz        
+0         100            Tim thay '?'   Aa0!Aa0!zzzz?       
+1         1              _              Aa0!Aa0!zzzz?       
+0         10             _              Aa0!Aa0!zzzz?       
+0         100            Tim thay '?'   Aa0!Aa0!zzzz??      
+
+Chuoi giai ma:
+Aa0!Aa0!zzzz??

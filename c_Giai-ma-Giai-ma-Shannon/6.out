@@ -1,0 +1,66 @@
+Van ban goc: aaaaaaaabbbbccde
+--- BANG MA SHANNON ---
+Ky tu: 'a' | Xac suat: 0.5 | F(x): 0 | Do dai: 1 | Ma: 0
+Ky tu: 'b' | Xac suat: 0.25 | F(x): 0.5 | Do dai: 2 | Ma: 10
+Ky tu: 'c' | Xac suat: 0.125 | F(x): 0.75 | Do dai: 3 | Ma: 110
+Ky tu: 'd' | Xac suat: 0.0625 | F(x): 0.875 | Do dai: 4 | Ma: 1110
+Ky tu: 'e' | Xac suat: 0.0625 | F(x): 0.9375 | Do dai: 4 | Ma: 1111
+-----------------------
+
+--- QUA TRINH MA HOA ---
+Ky tu     Ma             Chuoi tich luy      
+a         0              0
+a         0              00
+a         0              000
+a         0              0000
+a         0              00000
+a         0              000000
+a         0              0000000
+a         0              00000000
+b         10             0000000010
+b         10             000000001010
+b         10             00000000101010
+b         10             0000000010101010
+c         110            0000000010101010110
+c         110            0000000010101010110110
+d         1110           00000000101010101101101110
+e         1111           000000001010101011011011101111
+
+Chuoi ma hoa:
+000000001010101011011011101111
+
+--- QUA TRINH GIAI MA ---
+Bit       Chuoi tam      Trang thai     Da giai ma          
+0         0              Tim thay 'a'   a                   
+0         0              Tim thay 'a'   aa                  
+0         0              Tim thay 'a'   aaa                 
+0         0              Tim thay 'a'   aaaa                
+0         0              Tim thay 'a'   aaaaa               
+0         0              Tim thay 'a'   aaaaaa              
+0         0              Tim thay 'a'   aaaaaaa             
+0         0              Tim thay 'a'   aaaaaaaa            
+1         1              _              aaaaaaaa            
+0         10             Tim thay 'b'   aaaaaaaab           
+1         1              _              aaaaaaaab           
+0         10             Tim thay 'b'   aaaaaaaabb          
+1         1              _              aaaaaaaabb          
+0         10             Tim thay 'b'   aaaaaaaabbb         
+1         1              _              aaaaaaaabbb         
+0         10             Tim thay 'b'   aaaaaaaabbbb        
+1         1              _              aaaaaaaabbbb        
+1         11             _              aaaaaaaabbbb        
+0         110            Tim thay 'c'   aaaaaaaabbbbc       
+1         1              _              aaaaaaaabbbbc       
+1         11             _              aaaaaaaabbbbc       
+0         110            Tim thay 'c'   aaaaaaaabbbbcc      
+1         1              _              aaaaaaaabbbbcc      
+1         11             _              aaaaaaaabbbbcc      
+1         111            _              aaaaaaaabbbbcc      
+0         1110           Tim thay 'd'   aaaaaaaabbbbccd     
+1         1              _              aaaaaaaabbbbccd     
+1         11             _              aaaaaaaabbbbccd     
+1         111            _              aaaaaaaabbbbccd     
+1         1111           Tim thay 'e'   aaaaaaaabbbbccde    
+
+Chuoi giai ma:
+aaaaaaaabbbbccde

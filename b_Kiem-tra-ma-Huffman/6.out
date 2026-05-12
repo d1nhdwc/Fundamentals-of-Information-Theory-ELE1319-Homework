@@ -1,0 +1,11 @@
+=== BO MA CAN KIEM TRA ===
+  Tu ma 1: 0 (do dai = 1)
+
+Tong Kraft = 0.5
+
+--- Kiem tra cac dieu kien ---
+[OK] Thoa man tinh chat prefix-free
+[X] Tong Kraft = 0.5 != 1
+    (Cay ma chua day du - co the them tu ma)
+
+=> KHONG phai ma Huffman.

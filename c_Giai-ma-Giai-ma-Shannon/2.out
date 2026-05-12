@@ -1,0 +1,56 @@
+Van ban goc: aaaaaaaaaaaaaaaaaaaa
+--- BANG MA SHANNON ---
+Ky tu: 'a' | Xac suat: 1 | F(x): 0 | Do dai: 1 | Ma: 0
+-----------------------
+
+--- QUA TRINH MA HOA ---
+Ky tu     Ma             Chuoi tich luy      
+a         0              0
+a         0              00
+a         0              000
+a         0              0000
+a         0              00000
+a         0              000000
+a         0              0000000
+a         0              00000000
+a         0              000000000
+a         0              0000000000
+a         0              00000000000
+a         0              000000000000
+a         0              0000000000000
+a         0              00000000000000
+a         0              000000000000000
+a         0              0000000000000000
+a         0              00000000000000000
+a         0              000000000000000000
+a         0              0000000000000000000
+a         0              00000000000000000000
+
+Chuoi ma hoa:
+00000000000000000000
+
+--- QUA TRINH GIAI MA ---
+Bit       Chuoi tam      Trang thai     Da giai ma          
+0         0              Tim thay 'a'   a                   
+0         0              Tim thay 'a'   aa                  
+0         0              Tim thay 'a'   aaa                 
+0         0              Tim thay 'a'   aaaa                
+0         0              Tim thay 'a'   aaaaa               
+0         0              Tim thay 'a'   aaaaaa              
+0         0              Tim thay 'a'   aaaaaaa             
+0         0              Tim thay 'a'   aaaaaaaa            
+0         0              Tim thay 'a'   aaaaaaaaa           
+0         0              Tim thay 'a'   aaaaaaaaaa          
+0         0              Tim thay 'a'   aaaaaaaaaaa         
+0         0              Tim thay 'a'   aaaaaaaaaaaa        
+0         0              Tim thay 'a'   aaaaaaaaaaaaa       
+0         0              Tim thay 'a'   aaaaaaaaaaaaaa      
+0         0              Tim thay 'a'   aaaaaaaaaaaaaaa     
+0         0              Tim thay 'a'   aaaaaaaaaaaaaaaa    
+0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaa   
+0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaaa  
+0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaaaa 
+0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaaaaa
+
+Chuoi giai ma:
+aaaaaaaaaaaaaaaaaaaa
