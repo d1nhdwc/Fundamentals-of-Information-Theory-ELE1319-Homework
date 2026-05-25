@@ -1,11 +1,56 @@
-=== MA HUFFMAN ===
-A : 01
-B : 110
-C : 101
-D : 000
-E : 1111
-F : 001
-G : 1110
-H : 100
-Entropy H(X) = 2.94644
-Do dai trung binh L = 3
+Kiem tra xac suat dau vao:
+p1 = 0.2
+p2 = 0.2
+p3 = 0.2
+p4 = 0.2
+p5 = 0.2
+Tong xac suat = 1
+=> Xac suat hop le
+
+Xac suat ban dau:
+x1: p=0.2
+x2: p=0.2
+x3: p=0.2
+x4: p=0.2
+x5: p=0.2
+
+Sau khi sap xep giam dan theo xac suat:
+x1: p=0.2
+x2: p=0.2
+x3: p=0.2
+x4: p=0.2
+x5: p=0.2
+
+Tap do dai toi uu theo thu tu da sap xep:
+x1: l=2
+x2: l=2
+x3: l=2
+x4: l=3
+x5: l=3
+
+Tap do dai toi uu theo thu tu ban dau:
+x1: l=2
+x2: l=2
+x3: l=2
+x4: l=3
+x5: l=3
+
+Kiem tra bat dang thuc Kraft:
+2^(-2) = 0.25, tong tam thoi = 0.25
+2^(-2) = 0.25, tong tam thoi = 0.5
+2^(-2) = 0.25, tong tam thoi = 0.75
+2^(-3) = 0.125, tong tam thoi = 0.875
+2^(-3) = 0.125, tong Kraft = 1
+=> Thoa man Kraft: ton tai ma tien to
+
+Tinh do dai trung binh:
+p1*l1 = 0.2*2 = 0.4, tong tam thoi = 0.4
+p2*l2 = 0.2*2 = 0.4, tong tam thoi = 0.8
+p3*l3 = 0.2*2 = 0.4, tong tam thoi = 1.2
+p4*l4 = 0.2*3 = 0.6, tong tam thoi = 1.8
+p5*l5 = 0.2*3 = 0.6, Ltb = 2.4
+
+Ket qua cuoi cung:
+Tap do dai: 2 2 2 3 3 
+Do dai trung binh nho nhat = 2.4
+Tong Kraft = 1

@@ -1,115 +1,209 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 using namespace std;
 
-struct Symbol{
+const double EPS = 1e-6;
+
+struct Symbol {
     char symbol;
-    double prob,sumProb;
+    double prob;
+    double cumulative;
     int len;
     string code;
-    Symbol(char a,double b,double c,int d,string e){
-        symbol=a;
-        prob=b;
-        sumProb=c;
-        len=d;
-        code=e;
-    }
+    int order;
 };
 
-bool cmp(const Symbol& a, const Symbol& b) {
-    return a.prob>b.prob;
-}
-
-string decToBin(double num, int len){
-    string bin="";
-    for(int i=0; i<len;i++){
-        num*=2.0;
-        if(num>=1.0){
-            bin+="1";
-            num-=1.0;
+string decToBin(double num, int len) {
+    string bin = "";
+    for (int i = 0; i < len; i++) {
+        num *= 2.0;
+        if (num >= 1.0 - 1e-12) {
+            bin += '1';
+            num -= 1.0;
+        } else {
+            bin += '0';
         }
-        else bin+="0";
+
+        if (fabs(num) < 1e-12) num = 0.0;
     }
     return bin;
 }
 
-map<char, string> buildDict(const string& input){
-    map<char, int> A; //map tan suat
-    vector<Symbol> symbols;
-    for(char c:input){
-        A[c]++;
+string joinSymbols(const vector<char>& symbols) {
+    string result = "";
+    for (char symbol : symbols) {
+        result += symbol;
     }
-    int cnt=input.length();
-    for(auto const& x:A){
-        symbols.push_back({x.first,(double)x.second/cnt,0.0,0,""});
-    }
-    sort(symbols.begin(), symbols.end(),cmp);
-
-    double sum=0.0;
-    map<char,string> dict;
-    
-    for (auto& x:symbols){
-        x.sumProb=sum;
-        x.len=max(1, (int)ceil(-log2(x.prob))); 
-        x.code=decToBin(x.sumProb,x.len); 
-        dict[x.symbol]=x.code;
-        sum+=x.prob;
-    }
-
-    cout << "--- BANG MA SHANNON ---\n";
-    for (const auto& x:symbols) {
-        cout<<"Ky tu: '"<<x.symbol<<"' | Xac suat: "<<x.prob<<" | F(x): "<<x.sumProb<<" | Do dai: "<<x.len<<" | Ma: "<<x.code<<endl;
-    }
-    cout << "-----------------------"<<endl;
-    return dict;
+    return result;
 }
 
-string encode(const string& text, const map<char,string>& dict){
-    string encodedText="";
-    cout<<"\n--- QUA TRINH MA HOA ---\n";
-    cout<<left<<setw(10)<<"Ky tu"<<setw(15)<<"Ma"<<setw(20)<<"Chuoi tich luy"<<endl;
-    for(char c:text){
-        encodedText+=dict.at(c); //khong dung dict[c] do neu chua co c thi no se chen them vao dict
-        cout<<left<<setw(10)<<c<<setw(15)<<dict.at(c)<<encodedText<<endl;
+vector<Symbol> buildShannonCodes(vector<Symbol> source) {
+    stable_sort(source.begin(), source.end(), [](const Symbol& a, const Symbol& b) {
+        if (fabs(a.prob - b.prob) > EPS) return a.prob > b.prob;
+        return a.order < b.order;
+    });
+
+    double cumulative = 0.0;
+    for (Symbol& item : source) {
+        item.cumulative = cumulative;
+        item.len = max(1, (int)ceil(-log2(item.prob) - 1e-12));
+        item.code = decToBin(item.cumulative, item.len);
+        cumulative += item.prob;
     }
-    return encodedText;
+
+    return source;
 }
 
-string decode(const string& encodedText, const map<char, string>& dict) {
+string encodeSample(const vector<char>& sample, const map<char, string>& dict) {
+    string encoded = "";
+
+    cout << "\n--- QUA TRINH MA HOA CHUOI MAU ---" << endl;
+    cout << "Chuoi mau: " << joinSymbols(sample) << endl;
+    cout << left << setw(16) << "Tin nguon"
+         << setw(16) << "Ma Shannon"
+         << "Chuoi tich luy" << endl;
+
+    for (char symbol : sample) {
+        encoded += dict.at(symbol);
+        cout << left << setw(16) << symbol
+             << setw(16) << dict.at(symbol)
+             << encoded << endl;
+    }
+
+    return encoded;
+}
+
+vector<char> decodeBits(const string& encoded, const map<char, string>& dict) {
     map<string, char> reverseDict;
-    for(auto const& x:dict){
-        reverseDict[x.second]=x.first;
+    for (const auto& item : dict) {
+        reverseDict[item.second] = item.first;
     }
-    string decodedText="";
-    string curCode="";
-    cout<<"\n--- QUA TRINH GIAI MA ---\n";
-    cout<<left<<setw(10)<<"Bit"<<setw(15)<<"Chuoi tam"<<setw(15)<<"Trang thai"<<setw(20)<<"Da giai ma"<<endl;
-    for(char bit:encodedText) {
-        curCode+=bit;
-        cout<<left<<setw(10)<<bit<<setw(15)<<curCode;
-        if (reverseDict.find(curCode)!=reverseDict.end()){
-            decodedText+=reverseDict[curCode];
-            string found="Tim thay '";
-            found+=reverseDict[curCode];
-            found+="'";
-            cout<<left<<setw(15)<<found<<setw(20)<<decodedText<<endl;
+
+    vector<char> decoded;
+    string curCode = "";
+
+    cout << "\n--- QUA TRINH GIAI MA ---" << endl;
+    cout << left << setw(10) << "Bit"
+         << setw(16) << "Chuoi tam"
+         << setw(18) << "Trang thai"
+         << "Da giai ma" << endl;
+
+    for (char bit : encoded) {
+        curCode += bit;
+        cout << left << setw(10) << bit
+             << setw(16) << curCode;
+
+        if (reverseDict.count(curCode)) {
+            decoded.push_back(reverseDict[curCode]);
+            string found = "Tim thay ";
+            found += reverseDict[curCode];
+            cout << left << setw(18) << found
+                 << joinSymbols(decoded) << endl;
             curCode = "";
-        }
-        else {
-            cout<<left<<setw(15)<<"_"<<setw(20)<<decodedText<<endl;
+        } else {
+            cout << left << setw(18) << "_"
+                 << joinSymbols(decoded) << endl;
         }
     }
-    return decodedText;
+
+    return decoded;
 }
 
 int main() {
-    freopen("8.in","r",stdin);
-    freopen("8.out","w",stdout);
-    string S; cin>>S;
-    cout<<"Van ban goc: "<<S<<endl;
-    map<char, string> dict=buildDict(S);
-    string encoded=encode(S,dict);
-    cout<<"\nChuoi ma hoa:\n"<<encoded<<endl;
-    string decoded=decode(encoded, dict);
-    cout<<"\nChuoi giai ma:\n"<<decoded<<endl;
+    int n;
+    if (!(cin >> n)) {
+        cout << "Du lieu vao khong hop le" << endl;
+        return 0;
+    }
+
+    if (n <= 0) {
+        cout << "So tin nguon phai lon hon 0" << endl;
+        return 0;
+    }
+
+    vector<Symbol> source;
+    vector<char> sample;
+    set<char> usedSymbols;
+    double sumProb = 0.0;
+
+    for (int i = 0; i < n; i++) {
+        string token;
+        double prob;
+
+        if (!(cin >> token >> prob)) {
+            cout << "Du lieu vao khong hop le" << endl;
+            return 0;
+        }
+
+        if (token.size() != 1) {
+            cout << "Tin nguon phai la mot ky tu: " << token << endl;
+            return 0;
+        }
+
+        char symbol = token[0];
+
+        if (usedSymbols.count(symbol)) {
+            cout << "Tin nguon bi trung lap: " << symbol << endl;
+            return 0;
+        }
+
+        if (!isfinite(prob) || prob <= 0.0) {
+            cout << "Xac suat cua tin " << symbol << " phai lon hon 0" << endl;
+            return 0;
+        }
+
+        usedSymbols.insert(symbol);
+        source.push_back({symbol, prob, 0.0, 0, "", i});
+        sample.push_back(symbol);
+        sumProb += prob;
+    }
+
+    cout << fixed << setprecision(6);
+
+    if (fabs(sumProb - 1.0) > EPS) {
+        cout << "Tong xac suat khong bang 1" << endl;
+        cout << "Tong hien tai = " << sumProb << endl;
+        return 0;
+    }
+
+    vector<Symbol> shannonTable = buildShannonCodes(source);
+    map<char, string> dict;
+    double entropy = 0.0;
+    double averageLength = 0.0;
+
+    cout << "=== NGUON ROI RAC ===" << endl;
+    cout << "So tin nguon: " << n << endl;
+    cout << "Tong xac suat: " << sumProb << endl;
+
+    cout << "\n--- BANG MA SHANNON ---" << endl;
+    cout << left << setw(16) << "Tin nguon"
+         << setw(14) << "Xac suat"
+         << setw(14) << "F(x)"
+         << setw(10) << "Do dai"
+         << "Ma Shannon" << endl;
+
+    for (const Symbol& item : shannonTable) {
+        dict[item.symbol] = item.code;
+        entropy += -item.prob * log2(item.prob);
+        averageLength += item.prob * item.len;
+
+        cout << left << setw(16) << item.symbol
+             << setw(14) << item.prob
+             << setw(14) << item.cumulative
+             << setw(10) << item.len
+             << item.code << endl;
+    }
+
+    cout << "-----------------------" << endl;
+    cout << "Entropy H(X) = " << entropy << endl;
+    cout << "Do dai trung binh L = " << averageLength << endl;
+
+    string encoded = encodeSample(sample, dict);
+    cout << "\nChuoi ma hoa:" << endl;
+    cout << encoded << endl;
+
+    vector<char> decoded = decodeBits(encoded, dict);
+    cout << "\nChuoi giai ma:" << endl;
+    cout << joinSymbols(decoded) << endl;
+
     return 0;
 }

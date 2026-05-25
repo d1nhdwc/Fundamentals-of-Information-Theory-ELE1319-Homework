@@ -1,1 +1,7 @@
-Tong xac suat khong bang 1
+Kiem tra xac suat dau vao:
+p1 = 0.4
+p2 = 0.3
+p3 = 0.3
+p4 = 0
+Tong xac suat = 1
+Du lieu khong hop le: moi xac suat phai thoa man 0 < p(i) <= 1

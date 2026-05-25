@@ -1,7 +1,28 @@
-=== MA HUFFMAN ===
-A : 00
-B : 10
-C : 01
-D : 11
-Entropy H(X) = 2
-Do dai trung binh L = 2
+Kiem tra xac suat dau vao:
+p1 = 1
+Tong xac suat = 1
+=> Xac suat hop le
+
+Xac suat ban dau:
+x1: p=1
+
+Sau khi sap xep giam dan theo xac suat:
+x1: p=1
+
+Tap do dai toi uu theo thu tu da sap xep:
+x1: l=1
+
+Tap do dai toi uu theo thu tu ban dau:
+x1: l=1
+
+Kiem tra bat dang thuc Kraft:
+2^(-1) = 0.5, tong Kraft = 0.5
+=> Thoa man Kraft: ton tai ma tien to
+
+Tinh do dai trung binh:
+p1*l1 = 1*1 = 1, Ltb = 1
+
+Ket qua cuoi cung:
+Tap do dai: 1 
+Do dai trung binh nho nhat = 1
+Tong Kraft = 0.5

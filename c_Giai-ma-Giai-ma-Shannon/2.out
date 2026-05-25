@@ -1,56 +1,28 @@
-Van ban goc: aaaaaaaaaaaaaaaaaaaa
---- BANG MA SHANNON ---
-Ky tu: 'a' | Xac suat: 1 | F(x): 0 | Do dai: 1 | Ma: 0
------------------------
+=== NGUON ROI RAC ===
+So tin nguon: 2
+Tong xac suat: 1.000000
 
---- QUA TRINH MA HOA ---
-Ky tu     Ma             Chuoi tich luy      
-a         0              0
-a         0              00
-a         0              000
-a         0              0000
-a         0              00000
-a         0              000000
-a         0              0000000
-a         0              00000000
-a         0              000000000
-a         0              0000000000
-a         0              00000000000
-a         0              000000000000
-a         0              0000000000000
-a         0              00000000000000
-a         0              000000000000000
-a         0              0000000000000000
-a         0              00000000000000000
-a         0              000000000000000000
-a         0              0000000000000000000
-a         0              00000000000000000000
+--- BANG MA SHANNON ---
+Tin nguon       Xac suat      F(x)          Do dai    Ma Shannon
+A               0.500000      0.000000      1         0
+B               0.500000      0.500000      1         1
+-----------------------
+Entropy H(X) = 1.000000
+Do dai trung binh L = 1.000000
+
+--- QUA TRINH MA HOA CHUOI MAU ---
+Chuoi mau: AB
+Tin nguon       Ma Shannon      Chuoi tich luy
+A               0               0
+B               1               01
 
 Chuoi ma hoa:
-00000000000000000000
+01
 
 --- QUA TRINH GIAI MA ---
-Bit       Chuoi tam      Trang thai     Da giai ma          
-0         0              Tim thay 'a'   a                   
-0         0              Tim thay 'a'   aa                  
-0         0              Tim thay 'a'   aaa                 
-0         0              Tim thay 'a'   aaaa                
-0         0              Tim thay 'a'   aaaaa               
-0         0              Tim thay 'a'   aaaaaa              
-0         0              Tim thay 'a'   aaaaaaa             
-0         0              Tim thay 'a'   aaaaaaaa            
-0         0              Tim thay 'a'   aaaaaaaaa           
-0         0              Tim thay 'a'   aaaaaaaaaa          
-0         0              Tim thay 'a'   aaaaaaaaaaa         
-0         0              Tim thay 'a'   aaaaaaaaaaaa        
-0         0              Tim thay 'a'   aaaaaaaaaaaaa       
-0         0              Tim thay 'a'   aaaaaaaaaaaaaa      
-0         0              Tim thay 'a'   aaaaaaaaaaaaaaa     
-0         0              Tim thay 'a'   aaaaaaaaaaaaaaaa    
-0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaa   
-0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaaa  
-0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaaaa 
-0         0              Tim thay 'a'   aaaaaaaaaaaaaaaaaaaa
+Bit       Chuoi tam       Trang thai        Da giai ma
+0         0               Tim thay A        A
+1         1               Tim thay B        AB
 
 Chuoi giai ma:
-aaaaaaaaaaaaaaaaaaaa
+AB

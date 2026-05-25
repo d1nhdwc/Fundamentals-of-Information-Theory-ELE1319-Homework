@@ -1,21 +1,38 @@
-Van ban goc: ab
---- BANG MA SHANNON ---
-Ky tu: 'a' | Xac suat: 0.5 | F(x): 0 | Do dai: 1 | Ma: 0
-Ky tu: 'b' | Xac suat: 0.5 | F(x): 0.5 | Do dai: 1 | Ma: 1
------------------------
+=== NGUON ROI RAC ===
+So tin nguon: 4
+Tong xac suat: 1.000000
 
---- QUA TRINH MA HOA ---
-Ky tu     Ma             Chuoi tich luy      
-a         0              0
-b         1              01
+--- BANG MA SHANNON ---
+Tin nguon       Xac suat      F(x)          Do dai    Ma Shannon
+A               0.250000      0.000000      2         00
+B               0.250000      0.250000      2         01
+C               0.250000      0.500000      2         10
+D               0.250000      0.750000      2         11
+-----------------------
+Entropy H(X) = 2.000000
+Do dai trung binh L = 2.000000
+
+--- QUA TRINH MA HOA CHUOI MAU ---
+Chuoi mau: ABCD
+Tin nguon       Ma Shannon      Chuoi tich luy
+A               00              00
+B               01              0001
+C               10              000110
+D               11              00011011
 
 Chuoi ma hoa:
-01
+00011011
 
 --- QUA TRINH GIAI MA ---
-Bit       Chuoi tam      Trang thai     Da giai ma          
-0         0              Tim thay 'a'   a                   
-1         1              Tim thay 'b'   ab                  
+Bit       Chuoi tam       Trang thai        Da giai ma
+0         0               _                 
+0         00              Tim thay A        A
+0         0               _                 A
+1         01              Tim thay B        AB
+1         1               _                 AB
+0         10              Tim thay C        ABC
+1         1               _                 ABC
+1         11              Tim thay D        ABCD
 
 Chuoi giai ma:
-ab
+ABCD

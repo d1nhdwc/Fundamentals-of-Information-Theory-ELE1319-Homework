@@ -1,34 +1,46 @@
-Van ban goc: aaabbc
---- BANG MA SHANNON ---
-Ky tu: 'a' | Xac suat: 0.5 | F(x): 0 | Do dai: 1 | Ma: 0
-Ky tu: 'b' | Xac suat: 0.333333 | F(x): 0.5 | Do dai: 2 | Ma: 10
-Ky tu: 'c' | Xac suat: 0.166667 | F(x): 0.833333 | Do dai: 3 | Ma: 110
------------------------
+=== NGUON ROI RAC ===
+So tin nguon: 5
+Tong xac suat: 1.000000
 
---- QUA TRINH MA HOA ---
-Ky tu     Ma             Chuoi tich luy      
-a         0              0
-a         0              00
-a         0              000
-b         10             00010
-b         10             0001010
-c         110            0001010110
+--- BANG MA SHANNON ---
+Tin nguon       Xac suat      F(x)          Do dai    Ma Shannon
+A               0.500000      0.000000      1         0
+B               0.250000      0.500000      2         10
+C               0.125000      0.750000      3         110
+D               0.062500      0.875000      4         1110
+E               0.062500      0.937500      4         1111
+-----------------------
+Entropy H(X) = 1.875000
+Do dai trung binh L = 1.875000
+
+--- QUA TRINH MA HOA CHUOI MAU ---
+Chuoi mau: ABCDE
+Tin nguon       Ma Shannon      Chuoi tich luy
+A               0               0
+B               10              010
+C               110             010110
+D               1110            0101101110
+E               1111            01011011101111
 
 Chuoi ma hoa:
-0001010110
+01011011101111
 
 --- QUA TRINH GIAI MA ---
-Bit       Chuoi tam      Trang thai     Da giai ma          
-0         0              Tim thay 'a'   a                   
-0         0              Tim thay 'a'   aa                  
-0         0              Tim thay 'a'   aaa                 
-1         1              _              aaa                 
-0         10             Tim thay 'b'   aaab                
-1         1              _              aaab                
-0         10             Tim thay 'b'   aaabb               
-1         1              _              aaabb               
-1         11             _              aaabb               
-0         110            Tim thay 'c'   aaabbc              
+Bit       Chuoi tam       Trang thai        Da giai ma
+0         0               Tim thay A        A
+1         1               _                 A
+0         10              Tim thay B        AB
+1         1               _                 AB
+1         11              _                 AB
+0         110             Tim thay C        ABC
+1         1               _                 ABC
+1         11              _                 ABC
+1         111             _                 ABC
+0         1110            Tim thay D        ABCD
+1         1               _                 ABCD
+1         11              _                 ABCD
+1         111             _                 ABCD
+1         1111            Tim thay E        ABCDE
 
 Chuoi giai ma:
-aaabbc
+ABCDE

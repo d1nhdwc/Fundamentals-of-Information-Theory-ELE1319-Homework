@@ -1,0 +1,6 @@
+Kiem tra xac suat dau vao:
+p1 = 0.5
+p2 = -0.2
+p3 = 0.7
+Tong xac suat = 1
+Du lieu khong hop le: moi xac suat phai thoa man 0 < p(i) <= 1

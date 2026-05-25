@@ -1,4 +1,7 @@
-=== MA HUFFMAN ===
-A : 0
-Entropy H(X) = 0
-Do dai trung binh L = 1
+Kiem tra xac suat dau vao:
+p1 = 0.4
+p2 = 0.3
+p3 = 0.2
+p4 = 0.2
+Tong xac suat = 1.1
+Du lieu khong hop le: tong xac suat phai bang 1
